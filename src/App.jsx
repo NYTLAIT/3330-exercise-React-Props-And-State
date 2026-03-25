@@ -13,17 +13,28 @@ function App() {
         setCounts(newCounts)
     }
 
+    const total = counts.reduce((acc, value) => acc + value)
+
     return (
-        counts.map((count, index) => {
-            return (
-                <Counter
-                    key={index}
-                    value={count}
-                    increment={() => updateCount(index, +steps[index])}
-                    decrement={() => updateCount(index, -steps[index])}
-                />
-            )
-        })
+        <div className='App'>
+            {counts.map((count, index) => {
+                return (
+                    <Counter
+                        key={index}
+                        value={count}
+                        increment={() => updateCount(index, +steps[index])}
+                        decrement={() => updateCount(index, -steps[index])}
+                    />
+                )
+            })}
+
+            <br />
+            <br />
+            <br />
+            <br />
+            <p>total</p>
+            <h1>{total}</h1>
+        </div>
     )
 }
 
