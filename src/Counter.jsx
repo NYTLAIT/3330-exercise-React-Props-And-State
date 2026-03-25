@@ -1,14 +1,15 @@
-function Counter(props) {
-    const [count, setCount] = useState(0)
+import { useState } from "react";
+
+function Counter(prop) {
+    const { value, increment, decrement } = prop
 
     return (
         <div className="Counter">
-            <small>{props.label}</small>
-            <h1>{props.value}</h1>
-            <button onClick={props.increment}>+</button>
-            <button onClick={props.decrement}>-</button>
+            <h1>{value}</h1>
+            <button onClick={increment}>+</button>
+            <button onClick={decrement}>-</button>
         </div>
-    );
+    )
 }
 
 export default Counter;

@@ -4,27 +4,27 @@ import './App.css'
 import Counter from './Counter'
 
 function App() {
-  const [counts, setCounts] = useState([1, 4, 3])
+    const [counts, setCounts] = useState([0, 0, 0, 0])
+    const steps = [1, 3, 5, 10]
 
-  const updateCount = (index, delta) => {
-    const newCounts = [...counts];
-    newCounts[index] += delta;
-    setCounts(newCounts);
-  }
+    const updateCount = (index, step) => {
+        const newCounts = [...counts]
+        newCounts[index] += step
+        setCounts(newCounts)
+    }
 
-  return (
-    <div className="App">
-      {counts.map((value, index) => (
-        <Counter
-          key={index}
-          label={`Counter ${index + 1}`}
-          value={value}
-          increment={() => updateCount(index, 1)}
-          decrement={() => updateCount(index, -1)}
-        />
-      ))}
-    </div>
-  )
+    return (
+        counts.map((count, index) => {
+            return (
+                <Counter
+                    key={index}
+                    value={count}
+                    increment={() => updateCount(index, +steps[index])}
+                    decrement={() => updateCount(index, -steps[index])}
+                />
+            )
+        })
+    )
 }
 
 export default App
